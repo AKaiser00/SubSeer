@@ -72,7 +72,6 @@ export async function importPrivateKey(
   );
 }
 
-//TODO: Real encryption
 export async function getSymmKeyFromPassword(
   password: string,
   salt: BufferSource,
@@ -103,7 +102,6 @@ export async function getSymmKeyFromPassword(
   );
 }
 
-//TODO: Real encryption
 export async function unlockKey(
   password: string,
   passwordSalt: Uint8Array,
@@ -126,7 +124,6 @@ export async function unlockKey(
   );
 }
 
-//TODO: Real encryption
 export async function generateAccountSecrets(password: string): Promise<{
   public_key: Uint8Array;
   password_salt: Uint8Array;
@@ -294,9 +291,12 @@ export async function isLoggedIn(
   c: Context,
 ): Promise<{ loggedIn: boolean; userId: number | undefined }> {
   const jwt = getCookie(c, "jwt");
+  if (!jwt) {
+    return { loggedIn: false, userId: undefined };
+  }
 
   try {
-    const verifyResult = await verify(jwt ?? "", await getJWTSecret(), {
+    const verifyResult = await verify(jwt, await getJWTSecret(), {
       iss: "subseer",
       alg: "HS512",
     });

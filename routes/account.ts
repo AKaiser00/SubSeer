@@ -1,7 +1,6 @@
-import { Context, Hono } from "@hono/hono";
-import { html } from "@hono/hono/html";
+import { Context, Hono } from "hono";
+import { html } from "hono/html";
 import { db } from "../database/knex.ts";
-import { Result } from "pg";
 import {
   createNonce,
   generateAccountSecrets,
@@ -13,7 +12,6 @@ import {
   validateNonce,
 } from "../cryptography.ts";
 import { deleteCookie } from "hono/cookie";
-import { sign } from "node:crypto";
 
 const app = new Hono();
 
@@ -76,8 +74,6 @@ app.put("/signup", async (c) => {
       username,
       ...secrets,
     }).into("user_account");
-
-    console.log(insertResult);
 
     if (insertResult.rowCount !== 1) {
       throw new Error();
