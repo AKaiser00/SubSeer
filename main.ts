@@ -66,7 +66,11 @@ showRoutes(app, {
 
 export default {
   fetch: app.fetch,
-  scheduled(_controller, _env, ctx) {
+  scheduled(
+    _controller: ScheduledController,
+    _env: WorkerBindings,
+    ctx: ExecutionContext,
+  ) {
     ctx.waitUntil(cleanupExpiredNonces());
   },
 };
